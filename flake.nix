@@ -41,6 +41,7 @@
                 shellHook = ''
                   export PS1='${config.prompt_prefix}:\w$ \e[m'
                   cd src/${language}
+                  ${config.shellHookExtra or ""}
                 '';
               }
           )
