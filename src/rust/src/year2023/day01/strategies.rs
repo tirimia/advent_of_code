@@ -13,7 +13,7 @@ impl DigitAndWordStrategy {
             .into_iter()
             .find(|(representation, _)| rest.starts_with(representation))
         {
-            current.push(char::from_digit(number, 10).unwrap());
+            current.push(number);
             // Not skipping over whole match because digits can overlap
             // This is relevant when we have to read backwards
             // Ideally we would also scan backwards
