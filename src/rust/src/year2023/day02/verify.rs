@@ -1,0 +1,53 @@
+#[cfg(test)]
+mod tests {
+    use crate::{
+        year2023::day02::{
+            ElfGame,
+            Solution,
+        },
+        Parseable,
+    };
+
+    const EXAMPLE_INPUTS: &str =
+        include_str!("../../../../../inputs/2023/02/example");
+    // const SECOND_EXAMPLE_INPUTS: &str =
+    //     include_str!("../../../../../inputs/2023/02/example2");
+    const PUZZLE_INPUTS: &str =
+        include_str!("../../../../../inputs/2023/02/puzzle");
+
+    #[test]
+    fn part1() {
+        assert_eq!(
+            ElfGame::parse(EXAMPLE_INPUTS)
+                .expect("Example inputs failed to parse")
+                .part_1(),
+            8
+        );
+        assert_eq!(
+            ElfGame::parse(PUZZLE_INPUTS)
+                .expect("Puzzle inputs could not be parsed")
+                .part_1(),
+            2105
+        );
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(
+            ElfGame::parse(EXAMPLE_INPUTS)
+                .expect("Example inputs failed to parse")
+                .part_2(),
+            2286
+        );
+    }
+
+    #[test]
+    fn part2() {
+        assert_eq!(
+            ElfGame::parse(PUZZLE_INPUTS)
+                .expect("Puzzle inputs could not be parsed")
+                .part_2(),
+            72422
+        );
+    }
+}
