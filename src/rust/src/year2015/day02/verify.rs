@@ -1,0 +1,43 @@
+#[cfg(test)]
+mod tests {
+    use crate::{
+        year2015::day02::{
+            part_1,
+            part_2,
+            GiftDimensions,
+        },
+        Parseable,
+    };
+
+    const EXAMPLE_INPUT: &str =
+        include_str!("../../../../../inputs/2015/02/example");
+
+    const PUZZLE_INPUT: &str =
+        include_str!("../../../../../inputs/2015/02/puzzle");
+
+    fn input_to_dimensions(s: &str) -> Vec<GiftDimensions> {
+        s.lines()
+            .filter_map(GiftDimensions::parse)
+            .collect()
+    }
+
+    #[test]
+    fn part1_examples() {
+        assert_eq!(part_1(input_to_dimensions(EXAMPLE_INPUT)), 101);
+    }
+
+    #[test]
+    fn part1() {
+        assert_eq!(part_1(input_to_dimensions(PUZZLE_INPUT)), 1588178);
+    }
+
+    #[test]
+    fn part2_examples() {
+        assert_eq!(part_1(input_to_dimensions(EXAMPLE_INPUT)), 101);
+    }
+
+    #[test]
+    fn part2() {
+        assert_eq!(part_2(input_to_dimensions(PUZZLE_INPUT)), 3783758);
+    }
+}
