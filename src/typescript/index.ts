@@ -1,7 +1,7 @@
 export type STAGE = "test" | "main";
 
-export function sum(a: number, b: number): number {
-  return a + b;
+export function sum(lhs: number, rhs: number): number {
+  return lhs + rhs;
 }
 
-export const sort_asc = (a: number, b: number) => a - b;
+export const sort_asc = (lhs: number, rhs: number) => lhs - rhs;
