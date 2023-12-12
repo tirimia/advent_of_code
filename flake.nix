@@ -23,29 +23,26 @@
         pkgs = import nixpkgs {
           inherit system overlays;
         };
-        src_contents = builtins.readDir ./src;
-        src_directories = pkgs.lib.attrsets.filterAttrs (k: v: v == "directory") src_contents;
-        language_directories = builtins.attrNames src_directories;
-        languages = builtins.listToAttrs (map (name: {
-            inherit name;
-            value = import ./src/${name} pkgs;
-          })
-          language_directories);
+        languageToDeps = with pkgs; {
+          rust = [
+            (rust-bin.selectLatestNightlyWith (toolchain:
+              toolchain.default.override {
+                extensions = ["rust-src" "rust-analyzer"];
+              }))
+          ];
+          emacs = [emacs];
+          typescript = [biome bun nodePackages_latest.typescript-language-server];
+          golang = [go];
+          python = [python3 ruff];
+        };
       in {
         formatter = pkgs.alejandra;
         devShells =
           builtins.mapAttrs (
-            language: config:
-              pkgs.mkShell {
-                buildInputs = config.packages;
-                shellHook = ''
-                  export PS1='${config.prompt_prefix}:\w$ \e[m'
-                  cd src/${language}
-                  ${config.shellHookExtra or ""}
-                '';
-              }
+            language: buildInputs:
+              pkgs.mkShell {inherit buildInputs;}
           )
-          languages;
+          languageToDeps;
       }
     );
 }
