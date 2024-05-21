@@ -20,9 +20,11 @@ impl Solution for ElfGame {
     fn part_1(&self) -> usize { self.iter().filter_map(Game::valid_id).sum() }
 
     fn part_2(&self) -> usize {
-       self.iter().map(Game::fewest_possible).map(Set::power).sum()
+        self.iter()
+            .map(Game::fewest_possible)
+            .map(Set::power)
+            .sum()
     }
-
 }
 
 struct Game {
@@ -38,7 +40,7 @@ impl Game {
         None
     }
     fn fewest_possible(&self) -> Set {
-        self.rounds.iter().fold([0;3], |maximums, set| {
+        self.rounds.iter().fold([0; 3], |maximums, set| {
             [
                 max(maximums[0], set[0]),
                 max(maximums[1], set[1]),

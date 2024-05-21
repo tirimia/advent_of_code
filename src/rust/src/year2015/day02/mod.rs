@@ -8,6 +8,7 @@ type SquareFeet = usize;
 type Dimension = Feet;
 type Side = (Dimension, Dimension);
 type GiftDimensions = (Dimension, Dimension, Dimension);
+type Gifts = Vec<GiftDimensions>;
 
 impl Parseable for GiftDimensions {
     fn parse(s: &str) -> Option<Self> {
@@ -23,11 +24,11 @@ impl Parseable for GiftDimensions {
     }
 }
 
-pub fn part_1(gifts: Vec<GiftDimensions>) -> SquareFeet {
+pub fn part_1(gifts: Gifts) -> SquareFeet {
     gifts.into_iter().map(Wrappable::in_paper).sum()
 }
 
-pub fn part_2(gifts: Vec<GiftDimensions>) -> Feet {
+pub fn part_2(gifts: Gifts) -> Feet {
     gifts.into_iter().map(Wrappable::in_ribbon).sum()
 }
 

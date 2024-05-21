@@ -1,21 +1,22 @@
 use std::collections::HashMap;
 
-use crate::{
-    lowest_common_multiple,
-    Parseable,
-};
+use crate::lowest_common_multiple;
 
 mod verify;
 
-type NodeName = String;
-
 #[derive(Debug, PartialEq, Clone)]
-pub struct Map {
-    instructions: Vec<Direction>,
-    network: HashMap<NodeName, (NodeName, NodeName)>,
+struct Edges<'a> {
+    left: &'a str,
+    right: &'a str,
 }
 
-impl Map {
+#[derive(Debug, PartialEq, Clone)]
+pub struct Map<'a> {
+    instructions: Vec<Direction>,
+    network: HashMap<&'a str, Edges<'a>>,
+}
+
+impl<'a> Map<'a> {
     fn steps_from_to(
         &self,
         depth: usize,
@@ -36,43 +37,41 @@ impl Map {
             .get(depth % self.instructions.len())
             .expect("this will never fail")
         {
-            Direction::Left => &nodes.0,
-            Direction::Right => &nodes.1,
+            Direction::Left => &nodes.left,
+            Direction::Right => &nodes.right,
         };
 
         // TODO: could move to_predicate and just have this implemented per strategy
         self.steps_from_to(depth + 1, new_start, to_predicate)
     }
-}
-
-// TODO: consider using fromstr but modified
-impl Parseable for Map {
-    fn parse(s: &str) -> Option<Self> {
+    pub fn parse(s: &'a str) -> Option<Self> {
         let (instructions_raw, network_raw) = s.split_once("\n\n")?;
+        let mut network = HashMap::new();
+        network_raw.split('\n').for_each(|line| {
+            let (current, leaves_raw) =
+                line.split_once(" = ").expect("not to fail");
+            let len = leaves_raw.len();
 
+            // We know the indeces are 3 letters long, so we can use the slices
+            network.insert(
+                current,
+                Edges {
+                    left: leaves_raw[1..4].into(),
+                    right: leaves_raw[len - 4..len - 1].into(),
+                },
+            );
+        });
         Some(Self {
             instructions: instructions_raw
-                .split("")
-                .filter_map(Direction::parse)
+                .chars()
+                .map(Direction::new)
                 .collect(),
-            network: HashMap::from_iter(network_raw.split('\n').filter_map(
-                |line| {
-                    let (current, leaves_raw) = line.split_once(" = ")?;
-                    let len = leaves_raw.len();
-
-                    // We know the indeces are 3 letters long, so we can use the slices
-                    Some((
-                        current.into(),
-                        (
-                            leaves_raw[1..4].into(),
-                            leaves_raw[len - 4..len - 1].into(),
-                        ),
-                    ))
-                },
-            )),
+            network,
         })
     }
 }
+
+// TODO: consider using fromstr but modified
 
 #[derive(Debug, PartialEq, Clone)]
 enum Direction {
@@ -80,12 +79,11 @@ enum Direction {
     Right,
 }
 
-impl Parseable for Direction {
-    fn parse(s: &str) -> Option<Self> {
-        match s {
-            "L" => Some(Self::Left),
-            "R" => Some(Self::Right),
-            _ => None,
+impl Direction {
+    fn new(c: char) -> Self {
+        match c {
+            'L' => Self::Left,
+            _ => Self::Right,
         }
     }
 }

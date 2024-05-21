@@ -2,14 +2,12 @@
 mod tests {
     use std::collections::HashMap;
 
-    use crate::{
-        year2023::day08::{
-            part_1,
-            part_2,
-            Direction,
-            Map,
-        },
-        Parseable,
+    use crate::year2023::day08::{
+        part_1,
+        part_2,
+        Direction,
+        Edges,
+        Map,
     };
     extern crate test;
     use test::{
@@ -37,9 +35,27 @@ mod tests {
                     Direction::Right
                 ],
                 network: HashMap::from([
-                    ("AAA".to_string(), ("BBB".to_string(), "BBB".to_string())),
-                    ("BBB".to_string(), ("AAA".to_string(), "ZZZ".to_string())),
-                    ("ZZZ".to_string(), ("ZZZ".to_string(), "ZZZ".to_string()))
+                    (
+                        "AAA",
+                        Edges {
+                            left: "BBB",
+                            right: "BBB"
+                        }
+                    ),
+                    (
+                        "BBB",
+                        Edges {
+                            left: "AAA",
+                            right: "ZZZ"
+                        }
+                    ),
+                    (
+                        "ZZZ",
+                        Edges {
+                            left: "ZZZ",
+                            right: "ZZZ"
+                        }
+                    )
                 ])
             })
         )

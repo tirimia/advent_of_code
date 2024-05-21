@@ -49,10 +49,13 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        let schematic = EngineSchematic::parse(EXAMPLE_INPUT)
-            .expect("Parsing the example inputs failed");
-        dbg!(&schematic);
-        assert_eq!(part_1(schematic), 4361);
+        assert_eq!(
+            part_1(
+                EngineSchematic::parse(EXAMPLE_INPUT)
+                    .expect("Parsing the example inputs failed")
+            ),
+            4361
+        );
     }
 
     #[test]

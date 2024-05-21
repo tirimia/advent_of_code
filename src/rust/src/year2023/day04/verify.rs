@@ -1,5 +1,11 @@
 #[cfg(test)]
 mod tests {
+    extern crate test;
+    use test::{
+        black_box,
+        Bencher,
+    };
+
     use crate::{
         year2023::day04::{
             part_1,
@@ -16,7 +22,7 @@ mod tests {
         include_str!("../../../../../inputs/2023/04/puzzle");
 
     #[test]
-    fn part1_example() {
+    fn part1() {
         assert_eq!(
             part_1(
                 Scratchcards::parse(EXAMPLE_INPUT)
@@ -24,10 +30,6 @@ mod tests {
             ),
             13
         );
-    }
-
-    #[test]
-    fn part1() {
         assert_eq!(
             part_1(
                 Scratchcards::parse(PUZZLE_INPUT)
@@ -37,8 +39,18 @@ mod tests {
         );
     }
 
+    #[bench]
+    fn bench_1(b: &mut Bencher) {
+        b.iter(|| {
+            black_box(part_1(
+                Scratchcards::parse(PUZZLE_INPUT)
+                    .expect("Parsing the puzzle inputs failed"),
+            ))
+        });
+    }
+
     #[test]
-    fn part2_example() {
+    fn part2() {
         assert_eq!(
             part_2(
                 Scratchcards::parse(EXAMPLE_INPUT)
@@ -46,12 +58,6 @@ mod tests {
             ),
             30
         );
-    }
-
-    #[test]
-    fn part2() {
-        // 324 too low
-        // 8832953 too low
         assert_eq!(
             part_2(
                 Scratchcards::parse(PUZZLE_INPUT)
@@ -59,5 +65,15 @@ mod tests {
             ),
             9721255
         );
+    }
+
+    #[bench]
+    fn bench_2(b: &mut Bencher) {
+        b.iter(|| {
+            black_box(part_2(
+                Scratchcards::parse(PUZZLE_INPUT)
+                    .expect("Parsing the puzzle inputs failed"),
+            ))
+        });
     }
 }

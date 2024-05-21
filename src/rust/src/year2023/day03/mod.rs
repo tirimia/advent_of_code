@@ -154,9 +154,9 @@ pub fn part_2(schematic: EngineSchematic) -> GearRatioSum {
                 schematic.symbol_at_position(neighbor) == Some(&Symbol::Gear)
             }) {
                 if let Some(val) = gears_seen.get(gear) {
-                    res += dbg!(val * part.number);
+                    res += val * part.number;
                 } else {
-                    gears_seen.insert(*gear, dbg!(part.number));
+                    gears_seen.insert(*gear, part.number);
                 }
                 break;
             }

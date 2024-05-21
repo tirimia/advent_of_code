@@ -7,6 +7,11 @@ mod tests {
         },
         Parseable,
     };
+    extern crate test;
+    use test::{
+        black_box,
+        Bencher,
+    };
 
     const EXAMPLE_INPUTS: &str =
         include_str!("../../../../../inputs/2023/02/example");
@@ -31,6 +36,17 @@ mod tests {
         );
     }
 
+    #[bench]
+    fn bench_1(b: &mut Bencher) {
+        b.iter(|| {
+            black_box(
+                ElfGame::parse(PUZZLE_INPUTS)
+                    .expect("Puzzle inputs could not be parsed")
+                    .part_1(),
+            )
+        });
+    }
+
     #[test]
     fn part2_example() {
         assert_eq!(
@@ -49,5 +65,16 @@ mod tests {
                 .part_2(),
             72422
         );
+    }
+
+    #[bench]
+    fn bench_2(b: &mut Bencher) {
+        b.iter(|| {
+            black_box(
+                ElfGame::parse(PUZZLE_INPUTS)
+                    .expect("Puzzle inputs could not be parsed")
+                    .part_2(),
+            )
+        });
     }
 }

@@ -8,6 +8,11 @@ mod tests {
         },
         Parseable,
     };
+    extern crate test;
+    use test::{
+        black_box,
+        Bencher,
+    };
 
     const EXAMPLE_INPUT: &str =
         include_str!("../../../../../inputs/2015/02/example");
@@ -19,6 +24,11 @@ mod tests {
         s.lines()
             .filter_map(GiftDimensions::parse)
             .collect()
+    }
+
+    #[bench]
+    fn bench_1(b: &mut Bencher) {
+        b.iter(|| part_1(black_box(input_to_dimensions(PUZZLE_INPUT))));
     }
 
     #[test]
