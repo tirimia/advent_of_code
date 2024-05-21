@@ -3,3 +3,6 @@ resolver = "2"
 members = [
     "src/rust"
 ]
+
+[profile.test]
+opt-level = 2 # Without this, tail call optimizations would not occur in debug tests
