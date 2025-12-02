@@ -10,15 +10,25 @@ type Side = (Dimension, Dimension);
 type GiftDimensions = (Dimension, Dimension, Dimension);
 type Gifts = Vec<GiftDimensions>;
 
+// Simpler solution, needs benchmarks
+// match &s
+// .split('x')
+// .filter_map(|s| s.parse::<usize>().ok())
+// .collect::<Vec<Dimension>>()
+// .as_slice()
+// {
+// [length, width, height] => Some((*length, *width, *height)),
+// _ => None,
+// }
 impl Parseable for GiftDimensions {
     fn parse(s: &str) -> Option<Self> {
-        match &s
+        let mut vecc = s
             .split('x')
-            .filter_map(|s| s.parse::<usize>().ok())
-            .collect::<Vec<Dimension>>()
-            .as_slice()
-        {
-            [length, width, height] => Some((*length, *width, *height)),
+            .filter_map(|s| s.parse::<usize>().ok());
+        match (vecc.next(), vecc.next(), vecc.next(), vecc.next()) {
+            (Some(length), Some(width), Some(height), None) => {
+                Some((length, width, height))
+            }
             _ => None,
         }
     }

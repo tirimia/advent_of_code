@@ -77,4 +77,12 @@ mod tests {
             )
         });
     }
+    #[bench]
+    fn bench_2_parse_outside(b: &mut Bencher) {
+        let game = ElfGame::parse(PUZZLE_INPUTS)
+            .expect("Puzzle inputs could not be parsed");
+        b.iter(|| black_box(game.part_2()));
+    }
+    // test year2023::day02::verify::tests::bench_2                   ... bench:      27,807 ns/iter (+/- 1,098)
+    // test year2023::day02::verify::tests::bench_2_parse_outside     ... bench:      27,726 ns/iter (+/- 626)
 }

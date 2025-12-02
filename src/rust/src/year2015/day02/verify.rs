@@ -27,6 +27,56 @@ mod tests {
     }
 
     #[bench]
+    fn bench_parsing_slice_match(b: &mut Bencher) {
+        b.iter(|| {
+            black_box(
+                PUZZLE_INPUT
+                    .lines()
+                    .filter_map(|s| {
+                        match &s
+                            .split('x')
+                            .filter_map(|s| s.parse::<usize>().ok())
+                            .collect::<Vec<usize>>()
+                            .as_slice()
+                        {
+                            [length, width, height] => {
+                                Some((*length, *width, *height))
+                            }
+                            _ => None,
+                        }
+                    })
+                    .collect::<Vec<(usize, usize, usize)>>(),
+            )
+        });
+    }
+    #[bench]
+    fn bench_parsing_tuple(b: &mut Bencher) {
+        b.iter(|| {
+            black_box(
+                PUZZLE_INPUT
+                    .lines()
+                    .filter_map(|s| {
+                        let mut vecc = s
+                            .split('x')
+                            .filter_map(|s| s.parse::<usize>().ok());
+                        match (
+                            vecc.next(),
+                            vecc.next(),
+                            vecc.next(),
+                            vecc.next(),
+                        ) {
+                            (Some(length), Some(width), Some(height), None) => {
+                                Some((length, width, height))
+                            }
+                            _ => None,
+                        }
+                    })
+                    .collect::<Vec<(usize, usize, usize)>>(),
+            )
+        });
+    }
+
+    #[bench]
     fn bench_1(b: &mut Bencher) {
         b.iter(|| part_1(black_box(input_to_dimensions(PUZZLE_INPUT))));
     }

@@ -2,3 +2,8 @@
 name = "rust"
 version = "0.1.0"
 edition = "2021"
+
+[dependencies]
+anyhow = "1.0.89"
+md5 = "0.7.0"
+rayon = "1.10.0"

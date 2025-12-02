@@ -24,12 +24,14 @@
           inherit system overlays;
         };
         languageToDeps = with pkgs; {
+          gleam = [gleam erlang_27];
           rust = [
             (rust-bin.selectLatestNightlyWith (toolchain:
               toolchain.default.override {
                 extensions = ["rust-src" "rust-analyzer"];
               }))
           ];
+          haskell = [ghc haskell-language-server haskellPackages.HUnit];
           emacs = [emacs];
           typescript = [biome bun nodePackages_latest.typescript-language-server];
           golang = [go];
