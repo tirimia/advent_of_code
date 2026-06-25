@@ -34,8 +34,10 @@ getSeedBeam txt = (col, row)
     col = fromMaybe undefined $ elemIndex 'S' txt
     row = 1
 
+neighbors :: (Num a) => (a, b) -> [(a, b)]
 neighbors (col, row) = [(col + 1, row), (col - 1, row)]
 
+furthestSplitter :: Splitters -> Int
 furthestSplitter (Splitters s) = maximum $ Set.map snd s
 
 advance :: Splitters -> Beams -> (Collisions, Beams)
@@ -47,7 +49,7 @@ advance (Splitters splitters) (Beams beams) = (Set.size splitterCollisions, Beam
     splitBeams = foldMap (Set.fromList . neighbors) splitterCollisions
     beams' = Set.union freeBeams splitBeams
 
-part1 :: Puzzle -> Int
+part1 :: Machine -> Int
 part1 (beam, splitters) = sum collisions
   where
     stopAt = furthestSplitter splitters
@@ -55,12 +57,12 @@ part1 (beam, splitters) = sum collisions
     beams = Beams $ Set.fromList [beam]
     collisions = take stopAt $ unfoldr (Just . step) beams
 
-part2 :: Puzzle -> Int
+part2 :: Machine -> Int
 part2 (beam, splitters@(Splitters sp)) = 1 + tachyon beam
   where
     stopAt = furthestSplitter splitters
     cache = Map.fromSet calculateSplitterResult sp
-    calculateSplitterResult b@(col, row) = (+ 1) . sum $ map tachyon (neighbors b)
+    calculateSplitterResult = (+ 1) . sum . map tachyon . neighbors
     tachyon b@(col, row)
       | row > stopAt = 0
       | Set.member b sp = cache Map.! b

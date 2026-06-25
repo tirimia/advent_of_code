@@ -31,7 +31,7 @@
                 extensions = ["rust-src" "rust-analyzer"];
               }))
           ];
-          haskell = [ghc haskell-language-server haskellPackages.HUnit];
+          haskell = [ghcid (haskellPackages.ghcWithPackages (p: [p.HUnit p.text_2_1_1])) haskell-language-server z3];
           emacs = [emacs];
           typescript = [biome bun nodePackages_latest.typescript-language-server];
           golang = [go];

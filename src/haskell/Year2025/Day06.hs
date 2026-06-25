@@ -34,7 +34,7 @@ cephalopodMath txt = map (second (map read)) grouped
     grouped = map extractOperator $ splitOn isEmpty textColumns
 
 solve :: [Column] -> Int
-solve columns = sum $ map (uncurry id) columns
+solve columns = sum $ map (uncurry ($)) columns
 
 main :: IO ()
 main = do
