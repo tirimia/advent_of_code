@@ -1,0 +1,72 @@
+Button := [Digit(U64), Divide(U64), Multiply(U64), FromTo(U64, U64), Octal, Backspace]
+
+# [9] [*9] [/2] [1->9] [oct] [bksp]
+test : List(Button)
+test = [Digit(9), Multiply(9), Divide(2), FromTo(1, 9), Octal, Backspace]
+
+# [0->4] [/2] [oct] [8] [*7] [1->9] [*6] [bksp] [9]
+puzzle : List(Button)
+puzzle = [FromTo(0, 4), Divide(2), Octal, Digit(8), Multiply(7), FromTo(1, 9), Multiply(6), Backspace, Digit(9)]
+
+sequences_up_to : U64, List(a) -> List(List(a))
+sequences_up_to = |max_len, list| {
+	match (max_len, list) {
+		(0, _) => [[]]
+		(_, []) => [[]]
+		(_, elems) => {
+			sub = sequences_up_to(max_len - 1, elems)
+			longer = elems.join_map(|x| sub.map(|y| [x].concat(y)))
+			[[]].concat(longer)
+		}
+	}
+}
+
+to_octal : Str -> Str
+to_octal = |num| {
+	var $n = U128.from_str(num).ok_or(0)
+	if $n == 0 {
+		return "0"
+	}
+	var $acc = ""
+	while $n > 0 {
+		$acc = ($n % 8).to_str().concat($acc)
+		$n = $n // 8
+	}
+	$acc
+}
+
+press : Str, Button -> Str
+press = |given, button| {
+	match button {
+		Backspace => match given.drop_last_bytes(1) {
+			Ok("") | Err(_) => "0"
+			Ok(rem) => rem
+		}
+		Octal => to_octal(given)
+		FromTo(from, to) => given.replace_each(from.to_str(), to.to_str())
+		Multiply(by) => (U64.from_str(given).ok_or(0) * by).to_str()
+		Divide(by) => (U64.from_str(given).ok_or(0) // by).to_str()
+		Digit(d) => if given == "0" {
+			d.to_str()
+		} else {
+			"${given}${d.to_str()}"
+		}
+	}
+}
+
+p1 : List(Button) -> U64
+p1 = |input| {
+	combos = sequences_up_to(3, input)
+	combos.map(|combo| combo.fold("0", press))
+		|> Set.from_list
+		|> Set.to_list
+		|> List.map(|res| U64.from_str(res).ok_or(0))
+		|> List.sum
+}
+
+expect p1(test) == 4268
+expect p1(puzzle) == 24395
+
+main! = |_| {
+	Ok({})
+}
