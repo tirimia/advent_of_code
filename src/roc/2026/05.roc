@@ -37,7 +37,7 @@ to_octal = |num| {
 
 press : Str, Button -> Str
 press = |given, button| {
-	match button {
+	new_val = match button {
 		Backspace => match given.drop_last_bytes(1) {
 			Ok("") | Err(_) => "0"
 			Ok(rem) => rem
@@ -52,6 +52,11 @@ press = |given, button| {
 			"${given}${d.to_str()}"
 		}
 	}
+	if new_val.count_utf8_bytes() > 4 {
+		given
+	} else {
+		new_val
+	}
 }
 
 p1 : List(Button) -> U64
@@ -64,8 +69,33 @@ p1 = |input| {
 		|> List.sum
 }
 
+p2 : List(Button) -> U64
+p2 = |input| {
+	var $values = Set.single("0")
+	var $frontier = Set.single("0")
+	while !$frontier.is_empty() {
+		var $next = Set.empty()
+		for value in $frontier {
+			for instruction in input {
+				candidate = press(value, instruction)
+				if !$values.contains(candidate) {
+					$next = $next.insert(candidate)
+				}
+			}
+		}
+		$values = $values.union($next)
+		$frontier = $next
+	}
+	$values
+		.to_list()
+		.map(|res| U64.from_str(res).ok_or(0))
+		.sum()
+}
+
 expect p1(test) == 4268
 expect p1(puzzle) == 24395
+expect p2(test) == 35332647
+expect p2(puzzle) == 41656435
 
 main! = |_| {
 	Ok({})
