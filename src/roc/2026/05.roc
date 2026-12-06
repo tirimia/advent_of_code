@@ -92,10 +92,33 @@ p2 = |input| {
 		.sum()
 }
 
+p2_functional : List(Button) -> U64
+p2_functional = |input| {
+	go = |visited, frontier| {
+		if frontier.is_empty() {
+			visited
+		} else {
+			next = frontier
+				.to_list()
+				.join_map(|value| input.map(|instruction| press(value, instruction)))
+				|> Set.from_list
+				|> Set.difference(visited)
+			go(visited.union(next), next)
+		}
+	}
+	start = Set.single("0")
+	go(start, start)
+		.to_list()
+		.map(|res| U64.from_str(res).ok_or(0))
+		.sum()
+}
+
 expect p1(test) == 4268
 expect p1(puzzle) == 24395
 expect p2(test) == 35332647
 expect p2(puzzle) == 41656435
+expect p2_functional(test) == 35332647
+expect p2_functional(puzzle) == 41656435
 
 main! = |_| {
 	Ok({})
